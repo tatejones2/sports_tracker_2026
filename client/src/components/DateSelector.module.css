@@ -4,67 +4,71 @@
   justify-content: center;
   gap: var(--spacing-lg);
   padding: var(--spacing-lg);
-  background: rgba(244, 241, 222, 0.8);
-  border-bottom: 2px dashed var(--color-warm-grey);
-  margin-bottom: var(--spacing-xl);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .arrow {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--color-deep-teal);
-  color: var(--color-cream);
-  border: 2px solid var(--color-deep-teal);
-  border-radius: 8px;
-  font-size: 1.2rem;
-  font-weight: bold;
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
   transition: all 0.2s ease-out;
+  cursor: pointer;
 }
 
 .arrow:hover {
-  background: var(--color-burnt-orange);
-  border-color: var(--color-burnt-orange);
-  transform: scale(1.1);
+  background: var(--color-primary-dark);
+  transform: scale(1.05);
+  box-shadow: var(--shadow-md);
+}
+
+.arrow:active {
+  transform: scale(0.95);
 }
 
 .dateDisplay {
   text-align: center;
   position: relative;
+  min-width: 200px;
 }
 
 .dayName {
-  font-family: var(--font-heading);
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: 0.85rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-warm-grey);
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
 }
 
 .date {
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   font-weight: 600;
-  color: var(--color-deep-teal);
+  color: var(--color-primary);
   margin: var(--spacing-xs) 0;
 }
 
 .todayLink {
   background: none;
   border: none;
-  color: var(--color-mustard);
+  color: var(--color-accent);
   font-size: 0.75rem;
   font-weight: 600;
   text-decoration: underline;
   cursor: pointer;
   transition: color 0.2s;
+  padding: 0;
 }
 
 .todayLink:hover {
-  color: var(--color-burnt-orange);
+  color: var(--color-accent-light);
 }
 
 @media (max-width: 768px) {
@@ -74,12 +78,16 @@
   }
 
   .arrow {
-    width: 36px;
-    height: 36px;
-    font-size: 1rem;
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
   }
 
   .date {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
+  }
+
+  .dateDisplay {
+    min-width: 150px;
   }
 }

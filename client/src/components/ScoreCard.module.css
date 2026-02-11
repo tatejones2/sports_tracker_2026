@@ -1,54 +1,57 @@
 .card {
-  background: var(--color-cream);
-  border: 2px solid var(--color-deep-teal);
-  border-radius: 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
   padding: var(--spacing-lg);
-  box-shadow: var(--shadow-hard);
-  transition: all 0.2s ease-out;
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease-out;
   position: relative;
   overflow: hidden;
 }
 
 .card:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: var(--shadow-hard-hover);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+  border-color: var(--color-primary-light);
 }
 
 .card.live {
-  border-color: var(--color-mustard);
-  background: linear-gradient(135deg, var(--color-cream) 0%, rgba(227, 181, 5, 0.05) 100%);
+  border-color: var(--color-warning);
+  background: linear-gradient(135deg, var(--color-surface) 0%, rgba(245, 158, 11, 0.02) 100%);
 }
 
 .card.final {
-  opacity: 0.85;
-  border-color: var(--color-burnt-orange);
+  opacity: 0.95;
 }
 
 .liveBadge {
   position: absolute;
-  top: 0;
-  right: 0;
-  background: var(--color-mustard);
-  color: var(--color-deep-teal);
-  padding: var(--spacing-xs) var(--spacing-sm);
-  font-family: var(--font-heading);
+  top: var(--spacing-sm);
+  right: var(--spacing-sm);
+  background: var(--color-warning);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.7rem;
   font-weight: 700;
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.05em;
   animation: pulse 2s infinite;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .finalBadge {
   position: absolute;
-  top: 0;
-  right: 0;
-  background: var(--color-burnt-orange);
+  top: var(--spacing-sm);
+  right: var(--spacing-sm);
+  background: var(--color-danger);
   color: white;
-  padding: var(--spacing-xs) var(--spacing-sm);
-  font-family: var(--font-heading);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.7rem;
   font-weight: 700;
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.05em;
 }
 
 @keyframes pulse {
@@ -62,11 +65,10 @@
 
 .leagueBadge {
   display: inline-block;
-  background: var(--color-deep-teal);
-  color: var(--color-cream);
-  padding: var(--spacing-xs) var(--spacing-sm);
+  background: var(--color-primary);
+  color: white;
+  padding: 4px 8px;
   border-radius: 4px;
-  font-family: var(--font-heading);
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -85,9 +87,10 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-md);
-  padding: var(--spacing-sm);
-  background: rgba(244, 241, 222, 0.5);
+  padding: var(--spacing-md);
+  background: var(--color-background);
   border-radius: 8px;
+  border: 1px solid var(--color-border);
 }
 
 .logo {
@@ -95,6 +98,7 @@
   height: 48px;
   object-fit: contain;
   flex-shrink: 0;
+  border-radius: 4px;
 }
 
 .teamInfo {
@@ -103,37 +107,30 @@
 }
 
 .teamName {
-  font-family: var(--font-heading);
   font-weight: 600;
   font-size: 0.95rem;
-  color: var(--color-deep-teal);
+  color: var(--color-text-primary);
   word-break: break-word;
 }
 
 .record {
   font-size: 0.8rem;
-  color: var(--color-warm-grey);
+  color: var(--color-text-secondary);
   margin-top: 2px;
 }
 
 .score {
   font-family: var(--font-mono);
-  font-size: 2rem;
+  font-size: 1.75rem;
   font-weight: 700;
-  color: var(--color-burnt-orange);
+  color: var(--color-primary);
   text-align: center;
   min-width: 60px;
 }
 
 .divider {
-  height: 2px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--color-warm-grey) 0px,
-    var(--color-warm-grey) 5px,
-    transparent 5px,
-    transparent 10px
-  );
+  height: 1px;
+  background: var(--color-border);
   margin: var(--spacing-sm) 0;
 }
 
@@ -142,15 +139,15 @@
   justify-content: space-between;
   align-items: center;
   font-size: 0.85rem;
-  color: var(--color-warm-grey);
+  color: var(--color-text-secondary);
   padding-top: var(--spacing-sm);
-  border-top: 1px solid rgba(95, 107, 78, 0.2);
+  border-top: 1px solid var(--color-border);
 }
 
 .clock {
   font-family: var(--font-mono);
   font-weight: 600;
-  color: var(--color-deep-teal);
+  color: var(--color-primary);
 }
 
 .period {
@@ -161,11 +158,12 @@
   display: flex;
   justify-content: space-around;
   padding: var(--spacing-sm);
-  background: rgba(227, 181, 5, 0.1);
+  background: var(--color-background);
   border-radius: 8px;
   font-size: 0.85rem;
-  color: var(--color-deep-teal);
+  color: var(--color-text-secondary);
   margin-top: var(--spacing-md);
+  border: 1px solid var(--color-border);
 }
 
 .odds span {

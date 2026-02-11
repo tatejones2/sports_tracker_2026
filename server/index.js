@@ -1,11 +1,36 @@
 import express from 'express';
 import cors from 'cors';
 import axios from 'axios';
-import cache from 'apicache';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
-let memoryCache = cache.memory();
+
+// Simple in-memory cache implementation
+const memoryCache = {};
+function cacheRoute(duration) {
+  return (req, res, next) => {
+    const key = req.originalUrl;
+    const cached = memoryCache[key];
+    
+    if (cached && Date.now() - cached.timestamp < duration) {
+      return res.json(cached.data);
+    }
+    
+    const originalJson = res.json;
+    res.json = function(data) {
+      memoryCache[key] = { data, timestamp: Date.now() };
+      return originalJson.call(this, data);
+    };
+    next();
+  };
+}
+
+// Parse duration string to milliseconds
+function parseDuration(durationStr) {
+  if (durationStr === '1 minute') return 60 * 1000;
+  if (durationStr === '5 minute') return 5 * 60 * 1000;
+  return 60 * 1000; // default 1 minute
+}
 
 app.use(cors());
 app.use(express.json());
@@ -75,7 +100,7 @@ app.get('/api/health', (req, res) => {
 });
 
 // Scores endpoint with caching
-app.get('/api/scores/:league', memoryCache.route({ defaultDuration: '1 minute' }), async (req, res) => {
+app.get('/api/scores/:league', cacheRoute(60 * 1000), async (req, res) => {
   const { league } = req.params;
   const mapping = leagueMapping[league.toLowerCase()];
 
@@ -94,7 +119,7 @@ app.get('/api/scores/:league', memoryCache.route({ defaultDuration: '1 minute' }
 });
 
 // All scores endpoint
-app.get('/api/scores', memoryCache.route({ defaultDuration: '1 minute' }), async (req, res) => {
+app.get('/api/scores', cacheRoute(60 * 1000), async (req, res) => {
   try {
     const allScores = {};
     const promises = Object.entries(leagueMapping).map(async ([key, mapping]) => {

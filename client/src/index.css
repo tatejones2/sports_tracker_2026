@@ -1,23 +1,23 @@
 :root {
-  /* Mustard Yellow */
-  --color-mustard: #E3B505;
-  /* Olive Green */
-  --color-olive: #5F6B4E;
-  /* Burnt Orange */
-  --color-burnt-orange: #CC5803;
-  /* Deep Teal */
-  --color-deep-teal: #2B4141;
-  /* Cream / Off-White */
-  --color-cream: #F4F1DE;
-  /* Warm Grey */
-  --color-warm-grey: #9A8C98;
-  /* Charcoal */
-  --color-charcoal: #1D1E2C;
+  /* Modern Color Palette */
+  --color-primary: #2563EB;      /* Bright Blue */
+  --color-primary-dark: #1E40AF;  /* Dark Blue */
+  --color-primary-light: #3B82F6; /* Light Blue */
+  --color-accent: #10B981;        /* Emerald Green */
+  --color-accent-light: #D1FAE5;  /* Light Green */
+  --color-danger: #EF4444;        /* Red */
+  --color-warning: #F59E0B;       /* Amber */
+  --color-background: #F9FAFB;   /* Off-white */
+  --color-surface: #FFFFFF;       /* White */
+  --color-border: #E5E7EB;        /* Light Gray */
+  --color-text-primary: #111827;  /* Dark Gray */
+  --color-text-secondary: #6B7280; /* Medium Gray */
+  --color-text-tertiary: #9CA3AF;  /* Light Gray */
 
   /* Typography */
-  --font-heading: 'Josefin Sans', 'Futura', 'Spartan', sans-serif;
-  --font-body: 'DM Sans', 'Lora', serif;
-  --font-mono: 'Chivo Mono', 'VT323', monospace;
+  --font-heading: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  --font-mono: 'Courier New', monospace;
 
   /* Spacing */
   --spacing-xs: 0.5rem;
@@ -27,9 +27,10 @@
   --spacing-xl: 3rem;
 
   /* Shadows */
-  --shadow-hard: 4px 4px 0px var(--color-deep-teal);
-  --shadow-hard-hover: 6px 6px 0px var(--color-burnt-orange);
-  --shadow-subtle: 2px 2px 8px rgba(29, 30, 44, 0.1);
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }
 
 * {
@@ -43,8 +44,8 @@ html {
 }
 
 body {
-  background-color: var(--color-cream);
-  color: var(--color-charcoal);
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
   font-family: var(--font-body);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -58,21 +59,21 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 {
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   font-size: 2.5rem;
-  color: var(--color-deep-teal);
+  color: var(--color-primary);
+  font-weight: 700;
 }
 
 h2 {
   font-size: 1.75rem;
-  color: var(--color-deep-teal);
+  color: var(--color-primary);
   margin-bottom: var(--spacing-md);
+  font-weight: 600;
 }
 
 h3 {
   font-size: 1.25rem;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 button {
@@ -83,12 +84,12 @@ button {
 }
 
 a {
-  color: var(--color-deep-teal);
+  color: var(--color-primary);
   text-decoration: none;
 }
 
 a:hover {
-  color: var(--color-burnt-orange);
+  color: var(--color-primary-dark);
 }
 
 #root {
