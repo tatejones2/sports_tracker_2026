@@ -1,0 +1,14 @@
+{
+  "name": "retro-sports-hub",
+  "version": "1.0.0",
+  "description": "Premium sports dashboard with mid-century modern aesthetics",
+  "type": "module",
+  "scripts": {
+    "dev:server": "cd server && npm install && npm run dev",
+    "dev:client": "cd client && npm install && npm run dev",
+    "build:client": "cd client && npm install && npm run build",
+    "build:server": "echo 'Server requires no build step'",
+    "install:all": "cd client && npm install && cd ../server && npm install"
+  },
+  "keywords": ["sports", "dashboard", "retro", "mid-century", "design"]
+}

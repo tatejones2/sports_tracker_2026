@@ -1,0 +1,96 @@
+:root {
+  /* Mustard Yellow */
+  --color-mustard: #E3B505;
+  /* Olive Green */
+  --color-olive: #5F6B4E;
+  /* Burnt Orange */
+  --color-burnt-orange: #CC5803;
+  /* Deep Teal */
+  --color-deep-teal: #2B4141;
+  /* Cream / Off-White */
+  --color-cream: #F4F1DE;
+  /* Warm Grey */
+  --color-warm-grey: #9A8C98;
+  /* Charcoal */
+  --color-charcoal: #1D1E2C;
+
+  /* Typography */
+  --font-heading: 'Josefin Sans', 'Futura', 'Spartan', sans-serif;
+  --font-body: 'DM Sans', 'Lora', serif;
+  --font-mono: 'Chivo Mono', 'VT323', monospace;
+
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+
+  /* Shadows */
+  --shadow-hard: 4px 4px 0px var(--color-deep-teal);
+  --shadow-hard-hover: 6px 6px 0px var(--color-burnt-orange);
+  --shadow-subtle: 2px 2px 8px rgba(29, 30, 44, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h1 {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 2.5rem;
+  color: var(--color-deep-teal);
+}
+
+h2 {
+  font-size: 1.75rem;
+  color: var(--color-deep-teal);
+  margin-bottom: var(--spacing-md);
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  transition: all 0.2s ease-out;
+}
+
+a {
+  color: var(--color-deep-teal);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-burnt-orange);
+}
+
+#root {
+  min-height: 100vh;
+}

@@ -1,0 +1,85 @@
+.selector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  background: rgba(244, 241, 222, 0.8);
+  border-bottom: 2px dashed var(--color-warm-grey);
+  margin-bottom: var(--spacing-xl);
+}
+
+.arrow {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-deep-teal);
+  color: var(--color-cream);
+  border: 2px solid var(--color-deep-teal);
+  border-radius: 8px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  transition: all 0.2s ease-out;
+}
+
+.arrow:hover {
+  background: var(--color-burnt-orange);
+  border-color: var(--color-burnt-orange);
+  transform: scale(1.1);
+}
+
+.dateDisplay {
+  text-align: center;
+  position: relative;
+}
+
+.dayName {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-warm-grey);
+}
+
+.date {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-deep-teal);
+  margin: var(--spacing-xs) 0;
+}
+
+.todayLink {
+  background: none;
+  border: none;
+  color: var(--color-mustard);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.todayLink:hover {
+  color: var(--color-burnt-orange);
+}
+
+@media (max-width: 768px) {
+  .selector {
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+  }
+
+  .arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+
+  .date {
+    font-size: 1.2rem;
+  }
+}

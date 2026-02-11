@@ -1,0 +1,173 @@
+.card {
+  background: var(--color-cream);
+  border: 2px solid var(--color-deep-teal);
+  border-radius: 16px;
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-hard);
+  transition: all 0.2s ease-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hard-hover);
+}
+
+.card.live {
+  border-color: var(--color-mustard);
+  background: linear-gradient(135deg, var(--color-cream) 0%, rgba(227, 181, 5, 0.05) 100%);
+}
+
+.card.final {
+  opacity: 0.85;
+  border-color: var(--color-burnt-orange);
+}
+
+.liveBadge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--color-mustard);
+  color: var(--color-deep-teal);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  animation: pulse 2s infinite;
+}
+
+.finalBadge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--color-burnt-orange);
+  color: white;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.leagueBadge {
+  display: inline-block;
+  background: var(--color-deep-teal);
+  color: var(--color-cream);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: 4px;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-md);
+}
+
+.gameContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.team {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm);
+  background: rgba(244, 241, 222, 0.5);
+  border-radius: 8px;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.teamInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.teamName {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--color-deep-teal);
+  word-break: break-word;
+}
+
+.record {
+  font-size: 0.8rem;
+  color: var(--color-warm-grey);
+  margin-top: 2px;
+}
+
+.score {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-burnt-orange);
+  text-align: center;
+  min-width: 60px;
+}
+
+.divider {
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-warm-grey) 0px,
+    var(--color-warm-grey) 5px,
+    transparent 5px,
+    transparent 10px
+  );
+  margin: var(--spacing-sm) 0;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--color-warm-grey);
+  padding-top: var(--spacing-sm);
+  border-top: 1px solid rgba(95, 107, 78, 0.2);
+}
+
+.clock {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--color-deep-teal);
+}
+
+.period {
+  font-size: 0.75rem;
+}
+
+.odds {
+  display: flex;
+  justify-content: space-around;
+  padding: var(--spacing-sm);
+  background: rgba(227, 181, 5, 0.1);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--color-deep-teal);
+  margin-top: var(--spacing-md);
+}
+
+.odds span {
+  font-family: var(--font-mono);
+}

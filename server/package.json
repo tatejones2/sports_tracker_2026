@@ -1,0 +1,17 @@
+{
+  "name": "retro-sports-hub-server",
+  "version": "1.0.0",
+  "description": "Data proxy server for Retro Sports Hub",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "NODE_ENV=development node index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "axios": "^1.6.0",
+    "apicache": "^1.6.3"
+  }
+}

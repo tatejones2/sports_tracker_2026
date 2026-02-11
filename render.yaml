@@ -1,0 +1,13 @@
+runtime: node16
+
+env:
+  - key: NODE_ENV
+    value: production
+  - key: PORT
+    value: 3001
+
+build:
+  - dir: server
+    buildCommand: "npm install"
+
+start: "cd server && npm start"
