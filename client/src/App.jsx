@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { format } from 'date-fns';
 import { LeagueNav } from './components/LeagueNav';
 import { DateSelector } from './components/DateSelector';
 import { ScoreCard } from './components/ScoreCard';
@@ -19,7 +20,7 @@ const queryClient = new QueryClient({
 function DashboardContent() {
   const [selectedLeague, setSelectedLeague] = useState('nba');
   const [selectedDate, setSelectedDate] = useState(new Date());
-  const { data: games, isLoading, error } = useScores(selectedLeague);
+  const { data: games, isLoading, error } = useScores(selectedLeague, selectedDate);
 
   return (
     <div className={styles.container}>
@@ -67,7 +68,7 @@ function DashboardContent() {
         </div>
       ) : !isLoading && (
         <div className={styles.empty}>
-          <p>No games scheduled for {selectedLeague.toUpperCase()} today</p>
+          <p>No games scheduled for {format(selectedDate, 'MMMM d, yyyy')}</p>
         </div>
       )}
 

@@ -94,6 +94,18 @@ async function fetchFromESPN(sport, league) {
   }
 }
 
+// Filter games by date
+function filterGamesByDate(games, dateStr) {
+  if (!dateStr) return games;
+  
+  return games.filter(game => {
+    if (!game.date) return false;
+    const gameDate = new Date(game.date);
+    const gameDateStr = gameDate.toISOString().split('T')[0];
+    return gameDateStr === dateStr;
+  });
+}
+
 // Health check endpoint
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
@@ -102,6 +114,7 @@ app.get('/api/health', (req, res) => {
 // Scores endpoint with caching
 app.get('/api/scores/:league', cacheRoute(60 * 1000), async (req, res) => {
   const { league } = req.params;
+  const { date } = req.query;
   const mapping = leagueMapping[league.toLowerCase()];
 
   if (!mapping) {
@@ -111,7 +124,13 @@ app.get('/api/scores/:league', cacheRoute(60 * 1000), async (req, res) => {
   }
 
   try {
-    const games = await fetchFromESPN(mapping.sport, mapping.league);
+    let games = await fetchFromESPN(mapping.sport, mapping.league);
+    
+    // Filter by date if provided
+    if (date) {
+      games = filterGamesByDate(games, date);
+    }
+    
     res.json({ league: league.toUpperCase(), games, timestamp: new Date().toISOString() });
   } catch (error) {
     res.status(500).json({ error: 'Failed to fetch scores', message: error.message });
